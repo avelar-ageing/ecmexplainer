@@ -9,6 +9,7 @@ regenerated. Run them from the repository root — they read from `data/`.
 | `002c_nested_loso_sweep.R` | The nested leave-one-study-out sweep over panel sizes 60–180 — the source of Supplementary Table 5C and of the 57.3% figure |
 | `002c_saturation.R` | The earlier saturation sweep |
 | `loso_balanced_accuracy.R` | Recomputes the sweep metrics separating plain from balanced accuracy (see below) |
+| `alignment/eleanor_align_script.sh` | Salmon quasi-mapping (GRCh38, Ensembl 111) of the training cohort; produced `data/salmon_counts_Combined_FINAL.rds` upstream of these scripts |
 
 ## Reproduced values
 

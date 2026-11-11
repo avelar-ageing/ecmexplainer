@@ -111,13 +111,9 @@ data/                  the three panels, curated gene list, training cohort,
                        validation cohorts, example upload files
 supplementary/         Supplementary Tables 1–6
 scripts/               panel builds and the manuscript's training-side analyses
+scripts/alignment/     the Salmon pipeline (GRCh38, Ensembl 111) that produced the training counts
 tests/                 reproduction and app tests
-legacy/v19_app/        an earlier app on a different model, kept for provenance
 ```
-
-`legacy/v19_app/` was built on a different model (V19: 8 studies, 19 ratios,
-`OxidativeStress` in place of `Hypoxia`) and does not reproduce the manuscript.
-Nothing in the current app depends on it.
 
 ## Licence
 
