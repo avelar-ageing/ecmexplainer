@@ -140,9 +140,13 @@ ecmx_distances <- function(coords, centroids) {
 #'   MaxPost  largest posterior; Margin = largest minus second largest;
 #'   Entropy  Shannon entropy of the posterior, natural log;
 #'   Closest / MinDist  nearest training centroid in LDA space and its distance;
-#'   Mahal    Mahalanobis distance of the sample's PC scores from the training
-#'            PC scores (training mean and covariance);
+#'   Mahal    squared Mahalanobis distance of the sample's PC scores from the
+#'            training PC scores (training mean and covariance);
 #'   OOD95    Mahal above the 95th percentile of chi-squared on n_pcs df.
+#' SI Table 6 sheet O was computed with the inverse covariance passed to
+#' stats::mahalanobis() without inverted = TRUE, i.e. inverted twice; its Mahal
+#' values are therefore far too large and OOD95 is TRUE for every sample. This
+#' function computes the distance correctly (fixed 2026-11-17).
 ecmx_confidence <- function(model, proj) {
   post <- as.matrix(proj$posterior)
   top2 <- t(apply(post, 1, function(r) sort(r, decreasing = TRUE)[1:2]))
@@ -151,7 +155,7 @@ ecmx_confidence <- function(model, proj) {
   trp  <- model$pca$x[, seq_len(model$n_pcs), drop = FALSE]
   S    <- stats::cov(trp)
   Si   <- tryCatch(solve(S), error = function(e) MASS::ginv(S))
-  mah  <- stats::mahalanobis(as.matrix(proj$pcs), colMeans(trp), Si)
+  mah  <- stats::mahalanobis(as.matrix(proj$pcs), colMeans(trp), Si, inverted = TRUE)
   data.frame(MaxPost = top2[, 1], Margin = top2[, 1] - top2[, 2], Entropy = ent,
              Closest = colnames(d)[max.col(-d, ties.method = "first")],
              MinDist = apply(d, 1, min), Mahal = mah,

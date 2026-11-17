@@ -39,8 +39,18 @@ for (tag in names(panels)) {
         all(cf$Closest[in_si] == O[[paste0("Closest_", tag)]][in_si]))
   check("max posterior equal to 4 dp",
         all(abs(round(cf$MaxPost, 4) - as.numeric(O[[paste0("MaxPost_", tag)]])) [in_si] < 1e-9))
-  check("Mahalanobis distance equal to the table's rounding",
-        all(abs(cf$Mahal - as.numeric(O[[paste0("Mahal_", tag)]]))[in_si] <= 0.0051))
+  # SI Table 6 sheet O inverted the covariance twice (see ecmx_confidence):
+  # reproduce its values that way, and check the corrected distance separately.
+  trp <- m$pca$x[, seq_len(m$n_pcs), drop = FALSE]
+  si_mah <- stats::mahalanobis(as.matrix(p$pcs), colMeans(trp), solve(stats::cov(trp)))
+  check("SI Table 6 Mahal reproduced as the double-inverted distance",
+        all(abs(si_mah - as.numeric(O[[paste0("Mahal_", tag)]]))[in_si] <= 0.0051))
+  tr_mah <- stats::mahalanobis(trp, colMeans(trp), solve(stats::cov(trp)), inverted = TRUE)
+  check("corrected Mahal: training mean = n_pcs (n - 1) / n",
+        abs(mean(tr_mah) - m$n_pcs * (nrow(trp) - 1) / nrow(trp)) < 1e-8)
+  check("corrected Mahal is what ecmx_confidence returns",
+        isTRUE(all.equal(cf$Mahal, stats::mahalanobis(as.matrix(p$pcs), colMeans(trp),
+                                                      solve(stats::cov(trp)), inverted = TRUE), check.attributes = FALSE)))
 
   mt <- ecmx_metrics(as.character(p$class), meta$Truth_Phenotype, meta$Dataset)
   b  <- B[B$Column_in_MasterWide == tag, ]
