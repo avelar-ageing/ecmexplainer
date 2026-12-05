@@ -29,6 +29,10 @@ LIM <- list(
 )
 options(shiny.maxRequestSize = LIM$upload_mb * 1024^2)
 REPO_URL <- "https://github.com/avelar-ageing/ecmexplainer"
+# Site the public instance belongs to: shown as a "back" link above the header in web
+# mode. Set ECMX_SITE_URL="" to hide it (e.g. when hosting the app somewhere else).
+SITE_URL <- Sys.getenv("ECMX_SITE_URL", if (WEB) "https://avelar.science" else "")
+APPS_URL <- Sys.getenv("ECMX_APPS_URL", if (WEB) "https://apps.avelar.science" else "")
 APP_DIR  <- normalizePath(".")
 
 # base R gained %||% in 4.4.0; define it if we are on something older.
@@ -249,6 +253,9 @@ ui <- fluidPage(
     .ecmx-head .wordmark .dot { color:var(--ecmx-pink-soft); }
     .ecmx-head .tagline  { color:#eef0fb; font-size:13px; margin-left:12px; }
     .ecmx-head .authors  { color:#fff; font-size:13px; margin-top:7px; }
+    .ecmx-back { font-size:13px; margin:2px 2px 8px; color:#6b6b80; }
+    .ecmx-back a { color:inherit; text-decoration:none; }
+    .ecmx-back a:hover, .ecmx-back a:focus { color:var(--ecmx-pink-dark); text-decoration:underline; }
     .ecmx-head .affil    { color:#e3e5f5; font-size:11.5px; margin-top:3px; line-height:1.5; }
     .ecmx-head .cite     { opacity:.85; font-style:italic; }
     .ecmx-head sup { font-size:70%; }
@@ -315,6 +322,10 @@ ui <- fluidPage(
       .ecmx-phone-only { display:block; }
     }
   "))),
+
+  if (nzchar(SITE_URL)) div(class = "ecmx-back",
+      a(href = SITE_URL, HTML("&larr; "), sub("^https?://", "", SITE_URL)),
+      if (nzchar(APPS_URL)) tagList(HTML(" &nbsp;&middot;&nbsp; "), a(href = APPS_URL, "All apps"))),
 
   div(class = "ecmx-head",
       # One string, so no whitespace separates the two halves of the name.
