@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>ECMExplainer</title>
+  <!-- extracellular matrix fibres -->
+  <path d="M28 60 C37 51 44 59 52 50 S60 42 62 38" fill="none" stroke="#d6336c" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M40 62 C46 58 52 62 59 57" fill="none" stroke="#ff8fb5" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- cell, membrane and nucleus -->
+  <circle cx="24" cy="30" r="18" fill="#3b4cca" stroke="#22224a" stroke-width="3.2"/>
+  <circle cx="20" cy="33" r="7" fill="#22224a"/>
+  <!-- vesicle budding off the membrane, then secreted cargo drifting away -->
+  <circle cx="38.5" cy="18" r="5" fill="#d6336c" stroke="#22224a" stroke-width="1.6"/>
+  <circle cx="48.5" cy="9.5" r="4.4" fill="#d6336c"/>
+  <circle cx="57" cy="19" r="3.6" fill="#ff8fb5"/>
+  <circle cx="58" cy="5.5" r="3" fill="#ff8fb5"/>
+</svg>

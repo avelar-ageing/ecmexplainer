@@ -223,6 +223,11 @@ filter_value_ui <- function(input, prefix, i, md) {
 ui <- fluidPage(
   title = "ECMExplainer",
   tags$head(
+    # Tab icon: a cell budding a vesicle and secreting cargo into matrix fibres.
+    # Relative paths, so they resolve under /ecmexplainer/ behind the proxy too.
+    tags$link(rel = "icon", type = "image/svg+xml", href = "favicon.svg"),
+    tags$link(rel = "icon", type = "image/png", sizes = "32x32", href = "favicon-32.png"),
+    tags$link(rel = "apple-touch-icon", href = "apple-touch-icon.png"),
     tags$meta(name = "description", content = paste(
       "ECMExplainer: a functional matrisome framework for decoding cellular stress",
       "states and aging trajectories. Sheekey, Avelar & Fujiwara.")),
