@@ -29,10 +29,13 @@ LIM <- list(
 )
 options(shiny.maxRequestSize = LIM$upload_mb * 1024^2)
 REPO_URL <- "https://github.com/avelar-ageing/ecmexplainer"
-# Site the public instance belongs to: shown as a "back" link above the header in web
-# mode. Set ECMX_SITE_URL="" to hide it (e.g. when hosting the app somewhere else).
+# Site the public instance belongs to: in web mode a "← avelar.science" button sits in the
+# header band and the footer (same pattern as SRMExplorer). Set ECMX_SITE_URL="" to hide it,
+# e.g. when hosting the app somewhere else. Local installs show nothing.
 SITE_URL <- Sys.getenv("ECMX_SITE_URL", if (WEB) "https://avelar.science" else "")
-APPS_URL <- Sys.getenv("ECMX_APPS_URL", if (WEB) "https://apps.avelar.science" else "")
+home_link <- function(class = "ecmx-home")
+  tags$a(class = class, href = SITE_URL, `aria-label` = paste("Back to", sub("^https?://", "", SITE_URL)),
+         paste("\u2190", sub("^https?://", "", SITE_URL)))
 APP_DIR  <- normalizePath(".")
 
 # base R gained %||% in 4.4.0; define it if we are on something older.
@@ -258,9 +261,21 @@ ui <- fluidPage(
     .ecmx-head .wordmark .dot { color:var(--ecmx-pink-soft); }
     .ecmx-head .tagline  { color:#eef0fb; font-size:13px; margin-left:12px; }
     .ecmx-head .authors  { color:#fff; font-size:13px; margin-top:7px; }
-    .ecmx-back { font-size:13px; margin:2px 2px 8px; color:#6b6b80; }
-    .ecmx-back a { color:inherit; text-decoration:none; }
-    .ecmx-back a:hover, .ecmx-back a:focus { color:var(--ecmx-pink-dark); text-decoration:underline; }
+    .ecmx-head { position:relative; }
+    .ecmx-head a.ecmx-home {
+      position:absolute; top:14px; right:18px; font-size:12.5px; font-weight:600; color:#fff;
+      text-decoration:none; border:1px solid var(--ecmx-pink-soft); border-radius:999px;
+      padding:3px 11px; background:rgba(255,255,255,.10);
+    }
+    .ecmx-head a.ecmx-home:hover, .ecmx-head a.ecmx-home:focus {
+      background:var(--ecmx-pink-soft); color:var(--ecmx-deep); text-decoration:none;
+    }
+    .ecmx-footer {
+      border-top:1px solid var(--ecmx-rule); margin:28px -15px 0; padding:14px 22px;
+      font-size:12.5px; color:#6b6b80; background:#fff;
+    }
+    .ecmx-footer a { color:var(--ecmx-blue); }
+    .ecmx-footer a.ecmx-home-foot { font-weight:600; }
     .ecmx-head .affil    { color:#e3e5f5; font-size:11.5px; margin-top:3px; line-height:1.5; }
     .ecmx-head .cite     { opacity:.85; font-style:italic; }
     .ecmx-head sup { font-size:70%; }
@@ -309,6 +324,7 @@ ui <- fluidPage(
     .ecmx-scroll { overflow-x:auto; }
     .ecmx-phone-only { display:none; }
     @media (max-width: 767px) {
+      .ecmx-head a.ecmx-home { position:static; display:inline-block; margin-bottom:8px; }
       .ecmx-head { padding:10px 14px 9px; margin-bottom:10px; }
       .ecmx-head .wordmark { font-size:1.75em; }
       .ecmx-head .tagline { display:block; margin:3px 0 0; font-size:12px; }
@@ -328,11 +344,8 @@ ui <- fluidPage(
     }
   "))),
 
-  if (nzchar(SITE_URL)) div(class = "ecmx-back",
-      a(href = SITE_URL, HTML("&larr; "), sub("^https?://", "", SITE_URL)),
-      if (nzchar(APPS_URL)) tagList(HTML(" &nbsp;&middot;&nbsp; "), a(href = APPS_URL, "All apps"))),
-
   div(class = "ecmx-head",
+      if (nzchar(SITE_URL)) home_link(),
       # One string, so no whitespace separates the two halves of the name.
       div(span(class = "wordmark", HTML('<span class="ecm">ECM</span><span class="explainer">Explainer</span>')),
           span(class = "tagline",
@@ -614,7 +627,12 @@ ui <- fluidPage(
 
     # ---- About ---------------------------------------------------------------------------
     tabPanel("About", br(), column(9, uiOutput("about_md")))
-  )
+  ),
+
+  if (nzchar(SITE_URL)) tags$footer(class = "ecmx-footer",
+    home_link("ecmx-home-foot"),
+    " \u00b7 ECMExplainer, Sheekey, Avelar & Fujiwara \u00b7 ",
+    a("Code and local install", href = REPO_URL, target = "_blank", rel = "noopener"))
 )
 
 # ==============================================================================

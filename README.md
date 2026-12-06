@@ -40,8 +40,8 @@ docker run --rm -p 3838:3838 -e ECMX_MODE=local ecmexplainer
 ```
 
 The local app has no upload, sample or training caps. The public instance sets
-`ECMX_MODE=web`; nothing scientific differs between them. In web mode the header also links back to the host site
-(`ECMX_SITE_URL`, `ECMX_APPS_URL`; set either to an empty string to hide it).
+`ECMX_MODE=web`; nothing scientific differs between them. In web mode the header band and a footer also link back to the host site
+(`ECMX_SITE_URL`; set it to an empty string to hide them).
 
 ## What you can do
 
