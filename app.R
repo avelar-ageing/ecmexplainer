@@ -632,7 +632,11 @@ ui <- fluidPage(
   if (nzchar(SITE_URL)) tags$footer(class = "ecmx-footer",
     home_link("ecmx-home-foot"),
     " \u00b7 ECMExplainer, Sheekey, Avelar & Fujiwara \u00b7 ",
-    a("Code and local install", href = REPO_URL, target = "_blank", rel = "noopener"))
+    a("Code and local install", href = REPO_URL, target = "_blank", rel = "noopener"),
+    # The public instance runs on the host site's domain, so its legal notice and
+    # privacy policy (which covers uploads to this app) apply here too.
+    " \u00b7 ", a("Legal notice", href = paste0(SITE_URL, "/impressum")),
+    " \u00b7 ", a("Privacy", href = paste0(SITE_URL, "/privacy")))
 )
 
 # ==============================================================================
