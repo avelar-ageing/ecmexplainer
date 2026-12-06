@@ -263,7 +263,7 @@ ui <- fluidPage(
     .ecmx-head .authors  { color:#fff; font-size:13px; margin-top:7px; }
     .ecmx-head { position:relative; }
     .ecmx-head a.ecmx-home {
-      position:absolute; top:14px; right:18px; font-size:12.5px; font-weight:600; color:#fff;
+      position:absolute; top:22px; right:18px; font-size:12.5px; font-weight:600; color:#fff;
       text-decoration:none; border:1px solid var(--ecmx-pink-soft); border-radius:999px;
       padding:3px 11px; background:rgba(255,255,255,.10);
     }
